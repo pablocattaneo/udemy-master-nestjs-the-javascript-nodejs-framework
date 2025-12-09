@@ -1,13 +1,20 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { TasksService } from './tasks/tasks.service';
+import { Controller, Get, NotFoundException, Param } from '@nestjs/common';
+import { ITask } from './task.model';
 
 @Controller('tasks')
 export class TasksController {
+  constructor(private readonly tasksService: TasksService) {}
   @Get()
-  public findAll(): string[] {
-    return ['A', 'B', 'C'];
+  public findAll(): ITask[] {
+    return this.tasksService.findAll();
   }
   @Get('/:id')
-  public findOne(@Param('id') id: string): string {
-    return `The number is ${id}`;
+  public findOne(@Param('id') id: string): ITask | undefined {
+    const task = this.tasksService.findOne(id);
+    if (task) {
+      return task;
+    }
+    throw new NotFoundException();
   }
 }
