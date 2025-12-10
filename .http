@@ -1,1 +1,19 @@
-GET http://localhost:3000/tasks/123
+# Variables
+@baseUrl = http://localhost:3000
+
+@contentType = application/json
+
+# Send requests
+
+GET {{baseUrl}}/tasks
+GET {{baseUrl}}/tasks/a084321c-262c-4f3d-b151-04613a3f07c3
+
+# Create Task
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "New Task",
+  "description": "This is a new task",
+  "status": "OPEN"
+}
